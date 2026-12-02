@@ -1,0 +1,29 @@
+{
+  "name": "google-messages-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server that drives Google Messages for Web via Playwright so AI agents can read and send SMS/RCS.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "google-messages-mcp": "src/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "probe": "node scripts/probe.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright": "^1.65.2",
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ilakskill/google-messages-mcp.git"
+  }
+}

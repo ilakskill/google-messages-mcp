@@ -1,0 +1,14 @@
+node_modules/
+# Browser profile (pairing session = full access to your messages). Default lives outside the repo,
+# but ignore any in-repo override too.
+profile/
+.profile/
+.profile-*/
+*.png
+.env
+.env.*
+logs/
+*.log
+docs/session-exports/
+.claude/
+docs/handoffs/

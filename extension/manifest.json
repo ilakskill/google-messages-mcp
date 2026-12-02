@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Google Messages Manager",
+  "version": "0.1.0",
+  "description": "Client-side folders, rules, pinning and filtering for Google Messages for Web. Visual only; never sends, archives or deletes anything.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://messages.google.com/web/*"],
+      "js": ["core.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

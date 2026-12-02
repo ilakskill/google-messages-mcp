@@ -1,0 +1,125 @@
+/* Google Messages Manager styles. Only touches elements we add, plus classes we toggle on rows.
+   Colors inherit from the page where possible; panels/menus use a light/dark variable set chosen
+   at runtime from the page's actual background (data-gmm-theme). */
+
+.gmm-bar {
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font: 13px/1.3 "Google Sans", Roboto, Arial, sans-serif;
+  color: inherit;
+}
+/* The insertion point does not always inherit Google's text color (seen live: dark text on the dark theme). */
+.gmm-bar[data-gmm-theme="dark"] { color: #e8eaed; }
+.gmm-bar[data-gmm-theme="light"] { color: #202124; }
+.gmm-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.gmm-tab {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 14px; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  background: transparent; color: inherit; font: inherit;
+}
+.gmm-tab:hover { background: rgba(128, 128, 128, 0.16); }
+.gmm-tab[aria-pressed="true"] { background: rgba(128, 128, 128, 0.3); font-weight: 600; }
+.gmm-count { opacity: 0.65; font-size: 11px; }
+.gmm-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gmm-color, #888); flex: none;
+}
+.gmm-searchrow { display: flex; gap: 6px; align-items: center; }
+.gmm-search {
+  flex: 1 1 auto; min-width: 0; box-sizing: border-box;
+  padding: 4px 8px; border-radius: 6px; font: inherit;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  background: transparent; color: inherit;
+}
+.gmm-gear {
+  flex: none; cursor: pointer; border-radius: 6px; font: inherit; padding: 2px 8px;
+  border: 1px solid rgba(128, 128, 128, 0.45); background: transparent; color: inherit;
+}
+
+/* rows */
+.gmm-row { position: relative; }
+.gmm-hidden { display: none !important; }
+.gmm-mute { opacity: 0.45; }
+.gmm-pin { order: -1; }
+.gmm-flexparent { display: flex !important; flex-direction: column !important; }
+.gmm-hl {
+  box-shadow: inset 4px 0 0 var(--gmm-hl, #fbbc04);
+  background-image: linear-gradient(color-mix(in srgb, var(--gmm-hl, #fbbc04) 18%, transparent),
+                                    color-mix(in srgb, var(--gmm-hl, #fbbc04) 18%, transparent));
+}
+.gmm-ctl {
+  position: absolute; right: 6px; bottom: 3px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 4px; font: 11px/1 "Google Sans", Roboto, Arial, sans-serif;
+}
+.gmm-chip { display: none; padding: 2px 6px; border-radius: 9px; color: #fff; background: var(--gmm-color, #888);
+  max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gmm-chip.gmm-on { display: inline-block; }
+.gmm-assign {
+  cursor: pointer; padding: 1px 5px; border-radius: 4px; font: inherit; font-size: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.5); background: rgba(128, 128, 128, 0.15); color: inherit;
+  opacity: 0.35;
+}
+.gmm-row:hover .gmm-assign, .gmm-assign:focus { opacity: 1; }
+
+/* theming for panels and menus */
+.gmm-panel, .gmm-menu, .gmm-overlaybox {
+  --gmm-bg: #ffffff; --gmm-fg: #202124; --gmm-border: #dadce0; --gmm-accent: #1a73e8; --gmm-field: #f1f3f4;
+  background: var(--gmm-bg); color: var(--gmm-fg);
+}
+[data-gmm-theme="dark"].gmm-panel, [data-gmm-theme="dark"].gmm-menu, [data-gmm-theme="dark"] .gmm-overlaybox,
+[data-gmm-theme="dark"].gmm-overlaybox {
+  --gmm-bg: #202124; --gmm-fg: #e8eaed; --gmm-border: #5f6368; --gmm-accent: #8ab4f8; --gmm-field: #303134;
+}
+.gmm-overlaybox [data-gmm-theme="dark"], .gmm-overlay[data-gmm-theme="dark"] .gmm-panel, .gmm-overlay[data-gmm-theme="dark"] .gmm-overlaybox {
+  --gmm-bg: #202124; --gmm-fg: #e8eaed; --gmm-border: #5f6368; --gmm-accent: #8ab4f8; --gmm-field: #303134;
+}
+
+.gmm-menu {
+  position: fixed; z-index: 2147483000; min-width: 200px; max-width: 280px; padding: 4px 0;
+  border: 1px solid var(--gmm-border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font: 13px/1.3 "Google Sans", Roboto, Arial, sans-serif;
+}
+.gmm-menutitle { padding: 4px 12px; font-weight: 600; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gmm-menunote { padding: 6px 12px; opacity: 0.75; }
+.gmm-menuitem {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; box-sizing: border-box;
+  padding: 6px 12px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.gmm-menuitem:hover, .gmm-menuitem:focus { background: rgba(128, 128, 128, 0.22); outline: none; }
+.gmm-sep { border: 0; border-top: 1px solid var(--gmm-border); margin: 4px 0; }
+
+.gmm-overlay {
+  position: fixed; inset: 0; z-index: 2147482000; background: rgba(0, 0, 0, 0.5);
+  display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 24px;
+}
+.gmm-overlaybox {
+  position: relative; width: min(900px, 100%); border-radius: 10px; border: 1px solid var(--gmm-border);
+  padding: 12px 16px 16px;
+}
+.gmm-closebtn { position: absolute; top: 10px; right: 12px; }
+
+.gmm-panel { font: 14px/1.4 "Google Sans", Roboto, Arial, sans-serif; }
+.gmm-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 80px 12px 0; }
+.gmm-navtabs { display: flex; gap: 4px; }
+.gmm-status { opacity: 0.75; }
+.gmm-section { display: block; }
+.gmm-hint, .gmm-muted { opacity: 0.75; }
+.gmm-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.gmm-rule { border: 1px solid var(--gmm-border); border-radius: 8px; padding: 8px 10px; margin: 10px 0; }
+.gmm-check { display: inline-flex; gap: 4px; align-items: center; }
+.gmm-panel input[type="text"], .gmm-panel select, .gmm-json {
+  background: var(--gmm-field); color: var(--gmm-fg); border: 1px solid var(--gmm-border);
+  border-radius: 6px; padding: 4px 8px; font: inherit; box-sizing: border-box;
+}
+.gmm-panel input[type="text"] { flex: 1 1 180px; min-width: 120px; }
+.gmm-json { width: 100%; font-family: Consolas, monospace; font-size: 12px; }
+.gmm-btn {
+  cursor: pointer; border-radius: 6px; padding: 4px 12px; font: inherit;
+  border: 1px solid var(--gmm-border); background: var(--gmm-field); color: var(--gmm-fg);
+}
+.gmm-btn:hover { filter: brightness(1.1); }
+.gmm-btn.gmm-active { border-color: var(--gmm-accent); font-weight: 600; }
+.gmm-btn.gmm-primary { background: var(--gmm-accent); color: #fff; border-color: var(--gmm-accent); }
+.gmm-btn.gmm-small { padding: 2px 8px; }
+.gmm-btn.gmm-danger { color: #d93025; }

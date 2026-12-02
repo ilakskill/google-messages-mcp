@@ -97,6 +97,17 @@ Error codes: `NOT_PAIRED`, `PAIRING_IN_PROGRESS`, `PROFILE_LOCKED`, `SESSION_IN_
 - **Headless blocked or blank:** set `GMSG_HEADLESS=0` and watch. The server already removes "HeadlessChrome" from the user agent.
 - **Logs:** stderr only (stdout is the MCP channel). Claude Code shows them with `claude --debug` / MCP logs.
 
+## Browser extension and userscript
+
+Separate from the MCP server, this repo also ships a client-side organizer for the Google Messages web app, for people using it directly in the browser:
+
+- `extension/`: Manifest V3 extension for Microsoft Edge (and other Chromium browsers). Load it from `edge://extensions` with Developer mode on, **Load unpacked**, and pick the `extension` folder.
+- `userscript/google-messages-manager.user.js`: the same features as a single file for Tampermonkey or Violentmonkey.
+
+It adds folders with per-conversation assignment, ordered rules (move to folder, highlight, pin, dim), a quick filter box, and JSON import/export of settings. It is a visual layer only: it never sends, archives or deletes anything, makes no network requests, and keeps its settings in local browser storage. Folder counts cover only the conversations Google has loaded into the page.
+
+Both targets are built from `extension/core.js`; after editing it, run `node scripts/build-userscript.mjs` to regenerate the userscript and `node scripts/test-rules.mjs` to run the tests. Details and known limits: [extension/README.md](extension/README.md).
+
 ## Selector status
 
 Verified live (unpaired) on 2026-12-01: the welcome page (`[data-e2e-welcome-page-sign-in-button]`) and the `/web/authentication` to `/web/welcome` redirect. **Everything for a paired session (conversation list, threads, compose, send, Start chat, QR element, Remember toggle, Use here) is best-known and UNVERIFIED** until a paired probe run. Entries are tagged `[UNVERIFIED]` in `SELECTORS`.
